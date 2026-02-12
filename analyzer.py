@@ -13,3 +13,7 @@ def filter_by_size():
 def traffic_labeling():
     fool_log_lst = return_log_list("network_traffic.log")
     return [ip + ["LARGE"] if int(ip[5]) >= 5000 else ip + ["NORMAL"] for ip in fool_log_lst]
+
+def Check_by_hours():
+    fool_loog = return_log_list("network_traffic.log")
+    return [ip + ["NIGHT ACTIVITY"] for ip in fool_loog if int(ip[0][11]) ==0 and int(ip[0][12]) < 6]
