@@ -15,7 +15,7 @@ def Port_to_protocol_mapping():
     return {port[3] : port[4] for port in fool_log}
 
 
-def List_of_types_of_suspicions():
+def dict_of_types_of_suspicions():
     fool_log = return_log_list("network_traffic.log")
     external_ips = return_external_ip()
     sensitive_ports = return_external_port()
@@ -41,6 +41,12 @@ def List_of_types_of_suspicions():
 
         new[key] = list_tmp
     return new
+
+def dict_more_than_2_sus():
+    dict_suspicion = dict_of_types_of_suspicions()
+
+    return {key:value for key,value in dict_suspicion.items() if len(value) > 2}
+
 
 
 
