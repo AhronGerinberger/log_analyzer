@@ -1,9 +1,10 @@
 from reader import return_log_list
-
+from analyzer import *
+from chexks import *
 def Counting_inquiries_by_ip():
     """
     מחזיר מילון של מספר הפניות של כל ip
-    :return:
+
     """
     fool_log = return_log_list("network_traffic.log")
     ips = [r[1] for r in fool_log]
@@ -12,3 +13,34 @@ def Counting_inquiries_by_ip():
 def Port_to_protocol_mapping():
     fool_log = return_log_list("network_traffic.log")
     return {port[3] : port[4] for port in fool_log}
+
+
+def List_of_types_of_suspicions():
+    fool_log = return_log_list("network_traffic.log")
+    external_ips = return_external_ip()
+    sensitive_ports = return_external_port()
+    sensitive_size = filter_by_size()
+    sensitive_hour = Check_by_hours()
+    new = {}
+
+    for i in fool_log:
+        list_tmp = []
+        key = i[1]
+
+        if key in external_ips:
+            list_tmp.append("EXTERNAL IP")
+
+        if key in sensitive_ports:
+            list_tmp.append("PORT SENSITIVE")
+
+        if key in sensitive_size:
+            list_tmp.append("LARGE PACKET")
+
+        if key in sensitive_hour:
+            list_tmp.append("NIGHT ACTIVITY")
+
+        new[key] = list_tmp
+    return new
+
+
+
