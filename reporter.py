@@ -50,7 +50,11 @@ def dict_more_than_2_sus():
 def only_hours():
     fool_loog = return_log_list("network_traffic.log")
     return list(map(lambda x: x[0][11:13],fool_loog))
-print(only_hours())
+
+def Package_size_conversion():
+    fool_loog = return_log_list("network_traffic.log")
+    return list(map(lambda x: round(int(x[5])/1024 ,1), fool_loog))
+
 
 
 
