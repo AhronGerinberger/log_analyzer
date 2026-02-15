@@ -59,6 +59,11 @@ def Filter_rows_by_port():
     fool_loog = return_log_list("network_traffic.log")
     return list(filter(lambda x: x[3] == "23" or x[3]=="22" or x[3]=="3389",fool_loog))
 
+def Night_activity_filtering():
+    fool_loog = return_log_list("network_traffic.log")
+    return list(filter(lambda x: int(x[0][11]) ==0 and int(x[0][12]) < 6, fool_loog))
+
+
 
 
 
