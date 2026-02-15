@@ -63,6 +63,29 @@ def Night_activity_filtering():
     fool_loog = return_log_list("network_traffic.log")
     return list(filter(lambda x: int(x[0][11]) ==0 and int(x[0][12]) < 6, fool_loog))
 
+def Suspicion_Checker_Dict():
+    ip = return_external_ip()
+    port = return_external_port()
+    large_p = filter_by_size()
+    night = Check_by_hours()
+    suspicion_checks = {"EXTERNAL IP": lambda x: x[1] in ip,
+                        "SENSITIVE PORT":lambda x : x[1] in port,
+                        "LARGE PACKET":lambda x: x[1] in large_p,
+                        "NIGHT ACTIVITY":lambda x: x[1] in night}
+    return suspicion_checks
+
+
+def apply_checks_to_row(row,suspicion_checks):
+
+    suspicions_found = list(filter(lambda k: suspicion_checks[k](row),suspicion_checks))
+    return suspicions_found
+
+def Processing_the_entire_log():
+    fool_loog = return_log_list("network_traffic.log")
+    checks = Suspicion_Checker_Dict()
+    inspection_log = map(lambda r: apply_checks_to_row(r,checks),fool_loog)
+    final_alerts = list(filter(lambda x: len(x) > 0, inspection_log))
+    return final_alerts
 
 
 
