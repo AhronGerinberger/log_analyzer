@@ -47,6 +47,11 @@ def dict_more_than_2_sus():
 
     return {key:value for key,value in dict_suspicion.items() if len(value) > 2}
 
+def only_hours():
+    fool_loog = return_log_list("network_traffic.log")
+    return list(map(lambda x: x[0][11:13],fool_loog))
+print(only_hours())
+
 
 
 
